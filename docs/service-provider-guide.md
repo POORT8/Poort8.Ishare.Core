@@ -18,7 +18,7 @@ A step-by-step guide to implement an iSHARE Service Provider using ASP.NET Core 
 
 ## Prerequisites
 
-- .NET 8.0 SDK or newer
+- .NET 10.0 SDK or newer
 - iSHARE test certificate ([get one here](https://dev.ishare.eu/introduction/test-certificates))
 - Participant registration completed
 - Basic understanding of ASP.NET Core
