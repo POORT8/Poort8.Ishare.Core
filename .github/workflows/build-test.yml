@@ -23,6 +23,8 @@ jobs:
       run: dotnet build --no-restore
     - name: Test with Code Coverage
       run: dotnet test --no-build --verbosity normal -- --coverage --coverage-output-format cobertura --coverage-output coverage.cobertura.xml --filter-not-class "*SchemeOwnerIntegrationTests" --filter-not-class "*IntegrationTests" --filter-not-class "*SatelliteServiceTests"
+    - name: Pack with API compatibility validation
+      run: dotnet pack Poort8.Ishare.Core/Poort8.Ishare.Core.csproj --configuration Release -p:Version=3.0.0-ci
     - name: Upload coverage reports to Codecov
       uses: codecov/codecov-action@v4
       with:
