@@ -8,6 +8,12 @@ jobs:
   publish:
     name: Build, pack & publish
     runs-on: ubuntu-latest
+    # nuget.org trusted publishing: the policy only accepts this workflow in the 'release'
+    # environment, which only allows tags matching v*.
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
 
     steps:
       - uses: actions/checkout@v4
@@ -34,8 +40,15 @@ jobs:
       - name: Pack package
         run: dotnet pack Poort8.Ishare.Core/Poort8.Ishare.Core.csproj --configuration Release -p:IncludeSymbols=true -p:SymbolPackageFormat=snupkg -p:Version=${{ env.VERSION }}
 
+      # Exchanges the GitHub OIDC token for a temporary nuget.org API key (valid for 1 hour).
+      - name: NuGet login
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
       - name: Publish to NuGet
-        run: dotnet nuget push "**/*.nupkg" --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json
+        run: dotnet nuget push "**/*.nupkg" --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json
 
       - uses: actions/upload-artifact@v4
         name: Publish to GitHub
