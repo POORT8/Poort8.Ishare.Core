@@ -69,7 +69,7 @@ public class CertificateProviderTests
     [Fact]
     public void GetChainShouldFailForWrongCertificate()
     {
-        var failCertificate = new X509Certificate2("test.nonroot.pfx", "test");
+        var failCertificate = X509CertificateLoader.LoadPkcs12FromFile("test.nonroot.pfx", "test");
         _options.Value.Certificate = Convert.ToBase64String(failCertificate.GetRawCertData());
         var certificateProvider = new CertificateProvider(NullLogger<CertificateProvider>.Instance, _options);
 
@@ -81,7 +81,7 @@ public class CertificateProviderTests
     [Fact]
     public void GetChainShouldFailForExpiredCertificate()
     {
-        var failCertificate = new X509Certificate2("test.expired.pfx", "test");
+        var failCertificate = X509CertificateLoader.LoadPkcs12FromFile("test.expired.pfx", "test");
         _options.Value.Certificate = Convert.ToBase64String(failCertificate.GetRawCertData());
         var certificateProvider = new CertificateProvider(NullLogger<CertificateProvider>.Instance, _options);
 

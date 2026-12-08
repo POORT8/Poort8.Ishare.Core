@@ -9,11 +9,11 @@ public class CertificateValidator(
 {
     public async Task<X509Certificate2> ValidateX5cChain(string[] chainString)
     {
-        var signingCertificate = new X509Certificate2(Convert.FromBase64String(chainString.First()));
+        var signingCertificate = CertificateLoading.LoadDer(Convert.FromBase64String(chainString.First()));
         var chainCertificates = new X509Certificate2Collection();
         foreach (var certificate in chainString.Skip(1))
         {
-            var chainCertificate = new X509Certificate2(Convert.FromBase64String(certificate));
+            var chainCertificate = CertificateLoading.LoadDer(Convert.FromBase64String(certificate));
             await CheckCertificateIsInTrustedList(chainCertificate);
             chainCertificates.Add(chainCertificate);
         }

@@ -1,4 +1,4 @@
-[![Actions Status](https://github.com/POORT8/Poort8.Ishare.Core/workflows/Build%20and%20test/badge.svg)](https://github.com/POORT8/Poort8.Ishare.Core/actions) [![Nuget](https://img.shields.io/nuget/v/Poort8.Ishare.Core)](https://www.nuget.org/packages/Poort8.Ishare.Core/) [![codecov](https://codecov.io/gh/POORT8/Poort8.Ishare.Core/graph/badge.svg?token=FTVIUQR1XB)](https://codecov.io/gh/POORT8/Poort8.Ishare.Core) [![.NET 8.0](https://img.shields.io/badge/.NET-8.0-blue.svg)](https://dotnet.microsoft.com/download/dotnet/8.0)
+[![Actions Status](https://github.com/POORT8/Poort8.Ishare.Core/workflows/Build%20and%20test/badge.svg)](https://github.com/POORT8/Poort8.Ishare.Core/actions) [![Nuget](https://img.shields.io/nuget/v/Poort8.Ishare.Core)](https://www.nuget.org/packages/Poort8.Ishare.Core/) [![codecov](https://codecov.io/gh/POORT8/Poort8.Ishare.Core/graph/badge.svg?token=FTVIUQR1XB)](https://codecov.io/gh/POORT8/Poort8.Ishare.Core) [![.NET 10.0](https://img.shields.io/badge/.NET-10.0-blue.svg)](https://dotnet.microsoft.com/download/dotnet/10.0)
 
 # Poort8.Ishare.Core
 
@@ -37,7 +37,7 @@ For detailed concepts, see [iSHARE Authorization](https://trustbok.ishare.eu/app
 
 ### Prerequisites
 
-- .NET 8.0 or higher
+- .NET 10.0 or higher (on .NET 8, use version 2.2.x of this package)
 - Basic understanding of JWT tokens and dependency injection
 - iSHARE certificate and participant registration
 

@@ -89,7 +89,7 @@ public class SatelliteService(
         var handler = new JsonWebTokenHandler();
         var decodedToken = handler.CanReadToken(clientAssertion) ? handler.ReadJsonWebToken(clientAssertion) : throw new Exception("CanReadToken fails.");
         var chain = AuthenticationService.GetCertificateChain(decodedToken);
-        var signingCertificate = new X509Certificate2(Convert.FromBase64String(chain.First()));
+        var signingCertificate = CertificateLoading.LoadDer(Convert.FromBase64String(chain.First()));
         var thumbprint = CertificateProvider.GetSha256Thumbprint(signingCertificate);
 
         return await VerifyParty(partyId, thumbprint);
@@ -166,7 +166,7 @@ public class SatelliteService(
 
         var jsonWebToken = handler.ReadJsonWebToken(token);
         var chain = AuthenticationService.GetCertificateChain(jsonWebToken);
-        var signingCertificate = new X509Certificate2(Convert.FromBase64String(chain[0]));
+        var signingCertificate = CertificateLoading.LoadDer(Convert.FromBase64String(chain[0]));
         var signingKey = new X509SecurityKey(signingCertificate);
 
         //NOTE: As we trust the satellite and get the tokens from a predefined url over HTTPS we only do basic token validation.

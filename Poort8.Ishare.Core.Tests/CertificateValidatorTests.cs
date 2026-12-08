@@ -18,8 +18,8 @@ public class CertificateValidatorTests
     public void ValidateChainShouldPass()
     {
         var testPassword = "test";
-        var testCertificate = new X509Certificate2("test.serviceprovider.pfx", testPassword, X509KeyStorageFlags.Exportable);
-        var testRootCertificate = new X509Certificate2("test.root.pfx", testPassword);
+        var testCertificate = X509CertificateLoader.LoadPkcs12FromFile("test.serviceprovider.pfx", testPassword, X509KeyStorageFlags.Exportable);
+        var testRootCertificate = X509CertificateLoader.LoadPkcs12FromFile("test.root.pfx", testPassword);
         var chainCertificates = new X509Certificate2Collection
         {
             testRootCertificate
@@ -34,8 +34,8 @@ public class CertificateValidatorTests
     public void InValidateChainShouldFail()
     {
         var testPassword = "test";
-        var testCertificate = new X509Certificate2("test.nonroot.pfx", testPassword, X509KeyStorageFlags.Exportable);
-        var testRootCertificate = new X509Certificate2("test.root.pfx", testPassword);
+        var testCertificate = X509CertificateLoader.LoadPkcs12FromFile("test.nonroot.pfx", testPassword, X509KeyStorageFlags.Exportable);
+        var testRootCertificate = X509CertificateLoader.LoadPkcs12FromFile("test.root.pfx", testPassword);
         var chainCertificates = new X509Certificate2Collection
         {
             testRootCertificate
@@ -50,8 +50,8 @@ public class CertificateValidatorTests
     public void ExpiredValidateChainShouldFail()
     {
         var testPassword = "test";
-        var testCertificate = new X509Certificate2("test.expired.pfx", testPassword, X509KeyStorageFlags.Exportable);
-        var testRootCertificate = new X509Certificate2("test.root.pfx", testPassword);
+        var testCertificate = X509CertificateLoader.LoadPkcs12FromFile("test.expired.pfx", testPassword, X509KeyStorageFlags.Exportable);
+        var testRootCertificate = X509CertificateLoader.LoadPkcs12FromFile("test.root.pfx", testPassword);
         var chainCertificates = new X509Certificate2Collection
         {
             testRootCertificate
@@ -66,8 +66,8 @@ public class CertificateValidatorTests
     public void InvalidKeyUsageValidateChainShouldFail()
     {
         var testPassword = "test";
-        var testCertificate = new X509Certificate2("test.invalidkeyusage.pfx", testPassword, X509KeyStorageFlags.Exportable);
-        var testRootCertificate = new X509Certificate2("test.root.pfx", testPassword);
+        var testCertificate = X509CertificateLoader.LoadPkcs12FromFile("test.invalidkeyusage.pfx", testPassword, X509KeyStorageFlags.Exportable);
+        var testRootCertificate = X509CertificateLoader.LoadPkcs12FromFile("test.root.pfx", testPassword);
         var chainCertificates = new X509Certificate2Collection
         {
             testRootCertificate
