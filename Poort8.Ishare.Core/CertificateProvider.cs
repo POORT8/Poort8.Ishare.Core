@@ -33,9 +33,9 @@ public class CertificateProvider : ICertificateProvider
             }
             else
             {
-                _certificate = new X509Certificate2(
+                _certificate = CertificateLoading.LoadFromConfiguration(
                     Convert.FromBase64String(_options.Certificate!),
-                    string.IsNullOrEmpty(_options.CertificatePassword) ? null : _options.CertificatePassword);
+                    _options.CertificatePassword);
             }
 
             _chainCertificates = new X509Certificate2Collection();
@@ -43,8 +43,8 @@ public class CertificateProvider : ICertificateProvider
             foreach (var certificate in chain)
             {
                 _chainCertificates.Add(
-                    new X509Certificate2(Convert.FromBase64String(certificate),
-                    string.IsNullOrEmpty(_options.CertificateChainPassword) ? null : _options.CertificateChainPassword));
+                    CertificateLoading.LoadFromConfiguration(Convert.FromBase64String(certificate),
+                    _options.CertificateChainPassword));
             }
         }
         catch (Exception e)
@@ -87,6 +87,6 @@ public class CertificateProvider : ICertificateProvider
     public static string GetSha256Thumbprint(X509Certificate2 certificate)
     {
         var hash = SHA256.HashData(certificate.RawData);
-        return BitConverter.ToString(hash).Replace("-", string.Empty);
+        return Convert.ToHexString(hash);
     }
 }

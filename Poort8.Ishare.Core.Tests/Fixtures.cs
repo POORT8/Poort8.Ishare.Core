@@ -11,8 +11,8 @@ public class Fixtures
     public static IOptions<IshareCoreOptions> GetCertificateTestOptions()
     {
         var testPassword = "test";
-        var testCertificate = new X509Certificate2("test.serviceprovider.pfx", testPassword, X509KeyStorageFlags.Exportable);
-        var testRootCertificate = new X509Certificate2("test.root.pfx", testPassword);
+        var testCertificate = X509CertificateLoader.LoadPkcs12FromFile("test.serviceprovider.pfx", testPassword, X509KeyStorageFlags.Exportable);
+        var testRootCertificate = X509CertificateLoader.LoadPkcs12FromFile("test.root.pfx", testPassword);
 
         var options = new IshareCoreOptions()
         {
@@ -32,8 +32,8 @@ public class Fixtures
     public static IOptions<IshareCoreOptions> GetServiceConsumerCertificateTestOptions()
     {
         var testPassword = "test";
-        var testCertificate = new X509Certificate2("test.serviceconsumer.pfx", testPassword, X509KeyStorageFlags.Exportable);
-        var testRootCertificate = new X509Certificate2("test.root.pfx", testPassword);
+        var testCertificate = X509CertificateLoader.LoadPkcs12FromFile("test.serviceconsumer.pfx", testPassword, X509KeyStorageFlags.Exportable);
+        var testRootCertificate = X509CertificateLoader.LoadPkcs12FromFile("test.root.pfx", testPassword);
 
         var options = new IshareCoreOptions()
         {
