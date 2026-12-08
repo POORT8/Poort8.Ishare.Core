@@ -9,6 +9,8 @@
 		<CodeAnalysisTreatWarningsAsErrors>true</CodeAnalysisTreatWarningsAsErrors>
 		<AnalysisMode>Minimum</AnalysisMode>
 		<EnablePackageValidation>true</EnablePackageValidation>
+		<!-- After publishing 3.0.0: set to 3.0.0 and delete CompatibilitySuppressions.xml.
+		     Until then, validation cannot compare APIs (2.2.8 is net8.0 only). -->
 		<PackageValidationBaselineVersion>2.2.8</PackageValidationBaselineVersion>
 		<ApiCompatEnableRuleCannotChangeParameterName>true</ApiCompatEnableRuleCannotChangeParameterName>
 		<ApiCompatEnableRuleAttributesMustMatch>true</ApiCompatEnableRuleAttributesMustMatch>
