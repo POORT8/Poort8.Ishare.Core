@@ -7,16 +7,17 @@
 	<ItemGroup>
 		<PackageVersion Include="Azure.Identity" Version="1.21.0" />
 		<PackageVersion Include="Azure.Security.KeyVault.Certificates" Version="4.10.0" />
-		<PackageVersion Include="Bogus" Version="35.6.3" />
+		<PackageVersion Include="Bogus" Version="35.6.5" />
 		<!-- Pinned: FluentAssertions 8+ has a commercial license. -->
 		<PackageVersion Include="FluentAssertions" Version="[7.2.0]" />
 		<PackageVersion Include="LazyCache.AspNetCore" Version="2.4.0" />
-		<PackageVersion Include="Microsoft.Extensions.Caching.Abstractions" Version="10.0.15" />
-		<PackageVersion Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.15" />
-		<PackageVersion Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.15" />
-		<PackageVersion Include="Microsoft.Extensions.Http" Version="10.0.15" />
-		<PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.15" />
-		<PackageVersion Include="Microsoft.Extensions.Options.DataAnnotations" Version="10.0.15" />
+		<PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+		<PackageVersion Include="Microsoft.Extensions.Caching.Abstractions" Version="10.0.16" />
+		<PackageVersion Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.16" />
+		<PackageVersion Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.16" />
+		<PackageVersion Include="Microsoft.Extensions.Http" Version="10.0.16" />
+		<PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
+		<PackageVersion Include="Microsoft.Extensions.Options.DataAnnotations" Version="10.0.16" />
 		<PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
 		<PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="17.14.2" />
 		<PackageVersion Include="NSubstitute" Version="5.3.0" />
